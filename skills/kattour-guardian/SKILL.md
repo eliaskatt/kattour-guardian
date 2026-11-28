@@ -3,7 +3,7 @@ name: kattour-guardian
 description: Design and implement polished, accessible UI/UX for websites, web apps and mobile apps. Use when creating, redesigning or auditing screens, user flows, design systems or responsive layouts.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: Kattour
 ---
 
@@ -53,6 +53,7 @@ Use for landing sites, ecommerce, portfolios, SaaS dashboards, admin panels, mob
 - Shared tokens and components: [design-systems.md](references/design-systems.md)
 - Accessibility, responsive QA and evaluation: [design-review.md](references/design-review.md)
 - Visual before/after audits and verified design iteration: [visual-validation.md](references/visual-validation.md)
+- CSS contrast, legibility and hierarchy checks: [design-quality.md](references/design-quality.md)
 - Implementation and concise handoff: [design-to-code.md](references/design-to-code.md)
 
 ## Visual Design Audit and correction loop (v1.2)
@@ -79,3 +80,8 @@ Keep ordinary replies concise. For design work, return: **(a)** the intended use
 - "Convert my Figma screens to responsive, accessible components."
 - "Review the navigation and forms of this Android/iOS app and recommend specific fixes."
 - "Build a coherent design system for a multilingual SaaS product."
+
+
+## Design Quality Review (v1.3)
+
+When a permitted local web UI and browser tools are available, read [design-quality.md](references/design-quality.md). Run `browser_audit.py` or `design_audit.py` for sampled CSS text contrast, tiny text, heading/landmark signals, and existing layout/accessibility checks. The output contains bounded counts and recognized rule IDs; page text, colors, screenshots and secrets must not be copied into prompts. Compare before/after evidence and fix **observed** issues in source with minimal patches, then retest. Contrast skips image, gradient, transparent and other composited backgrounds; all flags require review, never claim WCAG conformance or an aesthetic score. Claude.ai's docs-only ZIP contains guidance, not executable browser tools.

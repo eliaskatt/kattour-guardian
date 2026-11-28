@@ -17,7 +17,7 @@ sys.path.insert(0, str(SCRIPTS))
 import browser_audit
 import visual_compare
 
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 VIEWPORTS = ('mobile', 'desktop')
 SEVERITY_ORDER = {'high': 0, 'medium': 1, 'review': 2}
 # Only predetermined rule IDs and recommendations can appear in the report;
@@ -34,6 +34,10 @@ RULES = {
     'link_name_missing': ('medium', 'Give navigation links meaningful accessible names.'),
     'broken_image': ('review', 'Check image paths, loading failures and responsive source sets.'),
     'small_pointer_target': ('review', 'Review small tap targets and the applicable WCAG 2.2 exceptions.'),
+    'contrast_low_text': ('medium', 'Confirm contrast with the actual visual layers, then improve semantic color tokens; CSS-only checks can miss compositing.'),
+    'tiny_visible_text': ('review', 'Check text below 12 CSS pixels for legibility and responsive type scale.'),
+    'main_landmark_missing': ('review', 'Review page landmarks; add a main element when appropriate for a full application page.'),
+    'multiple_primary_headings': ('review', 'Review the screen heading hierarchy and clarify its primary heading if needed.'),
     'http_error': ('high', 'Verify the page route, server response and runtime error handling.'),
 }
 MAX_REPORT_BYTES = 1_000_000

@@ -9,6 +9,7 @@ import argparse
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
+import design_quality
 
 VIEWPORTS = (("mobile", 390, 844), ("desktop", 1440, 900))
 LOOPBACK = {"127.0.0.1", "::1", "localhost"}
@@ -161,25 +162,28 @@ def run_audit(url: str, max_findings: int = 40,
                         response = page.goto(url, wait_until='domcontentloaded', timeout=15000)
                         page.wait_for_timeout(200)
                         signals = page.evaluate(DOM_PROBE)
+                        quality = page.evaluate(design_quality.DOM_QUALITY_PROBE)
                         if screenshot_dir is not None:
                             page.screenshot(path=str(screenshot_dir / f'guardian-{name}.png'),
                                             full_page=True, animations='disabled', timeout=10000)
                     except Exception as exc:
                         raise RuntimeError(f'Browser audit failed for {name}; verify the local app is running') from exc
                     findings.extend(findings_from_signals(signals, name))
+                    findings.extend(design_quality.quality_findings(quality, name))
                     viewports[name] = {'width': width, 'height': height,
                                        'http_status': response.status if response else None,
-                                       'horizontal_overflow_px': signals.get('horizontal_overflow_px', 0)}
+                                       'horizontal_overflow_px': signals.get('horizontal_overflow_px', 0),
+                                       'design_quality': design_quality.safe_quality_summary(quality)}
                 finally:
                     context.close()
         finally:
             browser.close()
     return {
-        'version': '0.4.0', 'target_kind': 'local_http', 'viewports': viewports,
+        'version': '1.3.0', 'target_kind': 'local_http', 'viewports': viewports,
         'blocked_external_http_requests': blocked_requests,
         'total_findings': len(findings), 'findings_truncated': len(findings) > max_findings,
         'findings': findings[:max_findings],
-        'limitations': 'Rendered DOM heuristics only, not a visual design score or complete accessibility audit. Browser routing is not a network sandbox. No page content is returned.'
+        'limitations': 'Rendered DOM and sampled computed CSS heuristics only, not an aesthetic score or WCAG audit. Contrast skips gradients, images, overlays and translucent layers. Browser routing is not a network sandbox. No page content is returned.'
     }
 
 

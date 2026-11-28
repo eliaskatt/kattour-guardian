@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0] — 2026-11-28
+
+- Added bounded rendered CSS design-quality signals: approximate contrast, tiny text and heading/landmark hints.
+- Integrated known rule IDs into before/after regression classification, remediation prompts and optional MCP browser output.
+- Added real Chromium and unit regressions with no page text, colors, screenshots or secrets returned in findings.
+- Updated design-first Claude guidance and CI tests; no AI API keys or claimed aesthetic score.
+
+
 ## [1.2.0] — 2026-11-28
 
 - Added local Design Audit: baseline/candidate Playwright screenshots and rendered UX findings for mobile and desktop.
