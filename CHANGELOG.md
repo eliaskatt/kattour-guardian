@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0] — 2026-11-28
+
+- Reoriented the Guardian Agent Skill around website, web-app and mobile-app design, visual direction, UX, components and design-to-code workflows.
+- Added seven focused design references, with progressive loading and practical acceptance criteria.
+- Added a safe, deterministic Markdown-only Claude.ai ZIP builder, Claude Code installation guide, seven regression tests and an uploadable CI artifact.
+- Kept the original `kattour-guardian` skill name for compatible in-place upgrades; updated the MCP version marker without changing transport behavior.
+- Security, performance and prompt efficiency remain supporting capabilities; no guarantee of production readiness or billable token savings.
+
 ## [1.0.0] — 2026-11-12
 
 - Added portable Agent Skill layout verification for five documented clients.

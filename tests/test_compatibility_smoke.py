@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CompatibilitySmokeTests(unittest.TestCase):
     def test_installable_layouts_and_versions(self):
         result = smoke.package_check(ROOT)
-        self.assertEqual(result["version"], "1.0.0")
+        self.assertEqual(result["version"], "1.1.0")
         self.assertEqual(len(result["filesystem_layouts"]), 5)
 
     def test_real_local_mcp_process(self):

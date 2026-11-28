@@ -1,4 +1,4 @@
-# Compatibility and verification (v1.0.0)
+# Compatibility and verification (v1.1.0)
 
 Kattour Guardian provides a portable **Agent Skill** and a separate, optional
 **local MCP stdio server**. Installing the Skill does not automatically launch
@@ -38,3 +38,5 @@ The checks run in GitHub Actions on Python 3.10 and 3.13 with read-only
 permissions. See [MCP.md](MCP.md) for setup and [SECURITY.md](SECURITY.md)
 for security reporting. Real compatibility in each agent still requires
 testing in that agent.
+
+For Claude.ai ZIP upload and Claude Code personal/project skill installation, see [CLAUDE_INSTALL.md](CLAUDE_INSTALL.md). The offline tests do not install files into any user's Claude account.
