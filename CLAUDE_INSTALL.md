@@ -1,6 +1,6 @@
 # Install Kattour Guardian in Claude (design-first skill)
 
-Kattour Guardian v1.1.0 is a **design-first Agent Skill** for creating, redesigning and reviewing website, web-app and mobile-app interfaces. It covers visual direction, user journeys, responsive components, design systems, accessible interaction and implementation handoff. Security, performance and token efficiency support those design tasks.
+Kattour Guardian v1.2.0 is a **design-first Agent Skill** for creating, redesigning and reviewing website, web-app and mobile-app interfaces. It covers visual direction, user journeys, responsive components, design systems, accessible interaction and implementation handoff. Security, performance and token efficiency support those design tasks.
 
 The Claude.ai upload ZIP is deliberately **Markdown-only**; it does not contain executable scripts, credentials, API keys or a remote connection. It can guide Claude but cannot grant Claude access to source code or external applications on its own.
 
@@ -59,3 +59,10 @@ The archive builder validates the 200-character Claude skill description limit, 
 - The prompt-saving strategy avoids repeated context but cannot guarantee a particular token reduction.
 
 Official documentation: [Claude custom skill upload](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Claude Code skills](https://code.claude.com/docs/en/skills).
+
+
+## Optional real Design Audit for Claude Code (v1.2)
+
+The full Claude Code skill-directory installation now includes `scripts/design_audit.py`, `scripts/visual_compare.py`, and `scripts/browser_audit.py`. With Python 3.10+ and opt-in Pillow/Playwright installed, Claude Code can run the local audit against authorized loopback web apps and then fix observed UI regressions in the source files it has permission to edit. See [DESIGN_AUDIT.md](DESIGN_AUDIT.md) and the bundled [visual-validation.md](skills/kattour-guardian/references/visual-validation.md).
+
+**Claude.ai upload is still Markdown-only:** it teaches the workflow but does not install scripts, add browser access or grant file permissions. No integration can promise a visual quality score or perfect accessibility.
