@@ -1,0 +1,50 @@
+name: Claude design skill package
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/kattour-guardian/SKILL.md'
+      - 'skills/kattour-guardian/references/**'
+      - 'scripts/build_claude_skill.py'
+      - 'tests/test_claude_package.py'
+      - 'CLAUDE_INSTALL.md'
+      - '.github/workflows/claude-skill.yml'
+  pull_request:
+    paths:
+      - 'skills/kattour-guardian/SKILL.md'
+      - 'skills/kattour-guardian/references/**'
+      - 'scripts/build_claude_skill.py'
+      - 'tests/test_claude_package.py'
+      - 'CLAUDE_INSTALL.md'
+      - '.github/workflows/claude-skill.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate skill metadata and references
+        run: python scripts/validate.py
+      - name: Test Claude ZIP packaging
+        run: python -m unittest discover -s tests -p 'test_claude_package.py' -v
+      - name: Create upload-ready archive
+        run: python scripts/build_claude_skill.py --out dist/Kattour-Guardian-Design-Claude.zip
+      - name: Publish job artifact
+        if: matrix.python-version == '3.13'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kattour-Guardian-Design-Claude
+          path: dist/Kattour-Guardian-Design-Claude.zip
+          retention-days: 30

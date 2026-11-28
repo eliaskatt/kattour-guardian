@@ -1,4 +1,4 @@
-# Kattour Guardian MCP Server — v1.0.0
+# Kattour Guardian MCP Server — v1.1.0
 
 An optional **read-only, local stdio MCP server** for coding assistants that support user-defined MCP tools. It makes the existing offline token-context selector, heuristic security scan, HTML accessibility hints and log compressor callable via MCP. No AI model API keys or external Python dependencies are required.
 
@@ -84,3 +84,6 @@ For opt-in, offline before/after JSON comparisons, read [TOKEN_USAGE.md](TOKEN_U
 ## Compatibility verification (v1.0.0)
 
 Run `python scripts/compatibility_smoke.py --json` from the repository. It checks the local MCP stdio initialize handshake, tool listing, a read-only tool invocation, and rejection of a parent-directory path. This test does not start or authenticate external MCP clients. See [COMPATIBILITY.md](COMPATIBILITY.md).
+
+
+The v1.1.0 Agent Skill now prioritizes website/app UI/UX design; the optional MCP stdio tools remain supporting, read-only project checks and do not install the skill into Claude.ai. See [CLAUDE_INSTALL.md](CLAUDE_INSTALL.md).

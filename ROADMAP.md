@@ -1,3 +1,12 @@
+## Delivered in v1.1.0 (design-first and Claude packaging)
+
+- [x] Design-focused instructions for websites, web apps and mobile apps.
+- [x] Seven practical references for visual direction, systems, mobile, web, design QA and implementation.
+- [x] Claude.ai upload-ready Markdown-only ZIP builder and Claude Code install documentation.
+- [x] English-only package tests, deterministic archive checks and GitHub artifact workflow.
+- [ ] Verify manual upload in an authenticated Claude.ai account and live Claude Code UI results with real projects.
+- [ ] Collect usability feedback, accessibility evidence and product-quality benchmarks for design outcomes.
+
 ## Delivered in v1.0.0
 
 - [x] Offline skill layout smoke tests for five documented agent folder conventions.
