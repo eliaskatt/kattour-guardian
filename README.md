@@ -1,5 +1,7 @@
 # Kattour Guardian — Design-first UI/UX Skill
 
+**New in v1.2.0: Real Design Audit.** Compare an authorized before/after UI at mobile and desktop sizes using local Playwright screenshots, deterministic browser findings and optional red-highlight image differences. The tool separates intentional visual changes from newly introduced UX regressions and writes a concise corrective prompt for Claude Code. See [Design Audit](DESIGN_AUDIT.md) and [Visual verification workflow](skills/kattour-guardian/references/visual-validation.md). **No automatic code edits, visual quality scores or cloud screenshot uploads.**
+
 **[Install in Claude.ai or Claude Code](CLAUDE_INSTALL.md)** — Kattour Guardian v1.1.0 now prioritizes professional website, web-app and mobile-app design: distinctive visual direction, design systems, accessible interaction, responsive components and design-to-code handoff. Get an upload-ready, Markdown-only ZIP from the **Claude design skill package** GitHub Actions artifact, or run `python scripts/build_claude_skill.py`. Existing code-quality/security/token tools remain available as supporting capabilities.
 
 **Guardian Playground v1.1** now supports five dedicated engineering work modes, agent-specific prompts, executable acceptance checklists, opt-in local brief sharing, JSON import and security-conscious QA. [Try the Playground](https://eliaskatt.github.io/kattour-guardian/) · [Privacy](playground/PRIVACY.md) · [Quality-led growth roadmap](playground/GROWTH.md).

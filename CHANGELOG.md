@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0] — 2026-11-28
+
+- Added local Design Audit: baseline/candidate Playwright screenshots and rendered UX findings for mobile and desktop.
+- Added prioritized new/persistent/resolved issue comparison and bounded Claude Code remediation prompts.
+- Added optional private pixel-diff highlights; intentional redesigns require human visual review, not automatic failure.
+- Bundled the Design Audit CLI and visual comparison module with Claude Code skill-directory installs.
+- Added regression tests, CI and an English-only Claude.ai reference to evidence-led visual iteration.
+
+
 ## [1.1.0] — 2026-11-28
 
 - Reoriented the Guardian Agent Skill around website, web-app and mobile-app design, visual direction, UX, components and design-to-code workflows.

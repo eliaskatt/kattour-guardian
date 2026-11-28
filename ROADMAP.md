@@ -1,3 +1,12 @@
+## Delivered in v1.2.0 (Design Audit)
+
+- [x] Local before/after screenshot comparison and mobile/desktop browser audit aggregation.
+- [x] Detection of newly worsened, existing and improved DOM/layout findings.
+- [x] Opt-in private screenshot difference overlays and compact Claude Code fix prompts.
+- [x] Offline comparisons and CI coverage; intentional visual changes do not imply defects.
+- [ ] Human visual approval, real project usability studies and automated contrast/keyboard testing.
+- [ ] Optional playground integration for importing private audit JSON locally.
+
 ## Delivered in v1.1.0 (design-first and Claude packaging)
 
 - [x] Design-focused instructions for websites, web apps and mobile apps.

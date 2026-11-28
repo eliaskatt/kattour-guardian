@@ -1,0 +1,42 @@
+name: Design audit regression suite
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/design_audit.py'
+      - 'skills/kattour-guardian/scripts/design_audit.py'
+      - 'skills/kattour-guardian/scripts/visual_compare.py'
+      - 'skills/kattour-guardian/references/visual-validation.md'
+      - 'tests/test_design_audit.py'
+      - '.github/workflows/design-audit.yml'
+  pull_request:
+    paths:
+      - 'scripts/design_audit.py'
+      - 'skills/kattour-guardian/scripts/design_audit.py'
+      - 'skills/kattour-guardian/scripts/visual_compare.py'
+      - 'tests/test_design_audit.py'
+      - '.github/workflows/design-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-ui-diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install local-only screenshot dependency
+        run: python -m pip install 'Pillow>=10,<13'
+      - name: Unit test regression evidence and privacy guards
+        run: python -m unittest discover -s tests -p test_design_audit.py -v
+      - name: Validate Agent Skill metadata
+        run: python scripts/validate.py

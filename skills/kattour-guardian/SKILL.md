@@ -3,7 +3,7 @@ name: kattour-guardian
 description: Design and implement polished, accessible UI/UX for websites, web apps and mobile apps. Use when creating, redesigning or auditing screens, user flows, design systems or responsive layouts.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Kattour
 ---
 
@@ -52,7 +52,12 @@ Use for landing sites, ecommerce, portfolios, SaaS dashboards, admin panels, mob
 - Native/mobile UX patterns: [mobile-apps.md](references/mobile-apps.md)
 - Shared tokens and components: [design-systems.md](references/design-systems.md)
 - Accessibility, responsive QA and evaluation: [design-review.md](references/design-review.md)
+- Visual before/after audits and verified design iteration: [visual-validation.md](references/visual-validation.md)
 - Implementation and concise handoff: [design-to-code.md](references/design-to-code.md)
+
+## Visual Design Audit and correction loop (v1.2)
+
+For redesign or UI debugging, read [visual-validation.md](references/visual-validation.md) and work in **baseline -> implement -> render -> compare -> correct -> verify** cycles. When an authorized localhost app and local tools are available, run the bundled `scripts/design_audit.py` or the full-repository wrapper to compare screenshots and browser findings on mobile and desktop. Distinguish intended visual change from measured UX regressions; never interpret changed pixels as an automatic defect or a design-quality score. The tool generates a concise remediation prompt but does not edit code or call AI services by itself. In Claude.ai, the docs-only ZIP contains instructions, **not** a browser, scripts or access to local application files; if unavailable, ask for permitted evidence and label checks untested.
 
 ## Acceptance criteria for every substantial screen
 
