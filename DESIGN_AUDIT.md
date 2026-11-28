@@ -1,5 +1,11 @@
 # Kattour Guardian Design Audit (v1.2.0)
 
+## New in v1.3.0 — CSS design-quality checks
+
+The optional localhost Playwright auditor samples up to 300 visible text-bearing nodes per viewport to flag potential insufficient text contrast, text smaller than 12 CSS pixels, missing main landmarks, and multiple H1 headings. Its conservative model skips gradients, overlays, image layers and transparent backgrounds instead of inventing a score. Reports include recognized rule IDs, counts, sampling coverage and targeted repair suggestions, but never page text or computed colors. Signals feed the existing before/after regression classification. See [Design Quality Guide](skills/kattour-guardian/references/design-quality.md).
+
+Complete accessibility also requires keyboard, screen reader, zoom and realistic user testing. Native mobile apps need separate platform tooling.
+
 **Evidence-based, local-first UI comparison for websites, web apps and locally served mobile-web previews.** Use it to compare a baseline and a changed implementation on mobile and desktop. It combines deterministic browser DOM/layout signals with pixel difference measurements and returns a prioritized remediation brief. The tool does **not** make aesthetic judgments or edit application code.
 
 ## What the auditor checks

@@ -1,3 +1,11 @@
+## Shipped in v1.3.0
+
+- [x] Optional rendered CSS contrast and typography legibility heuristics for localhost web UIs.
+- [x] Main landmark and H1 hierarchy review signals and before/after regression classification.
+- [x] Bounded privacy-conscious DOM checks and Chromium/CI regression tests.
+- [ ] Human evaluation of actual design quality across representative products.
+- [ ] Native mobile instrumentation and actual cross-client Claude Code deployment tests.
+
 ## Delivered in v1.2.0 (Design Audit)
 
 - [x] Local before/after screenshot comparison and mobile/desktop browser audit aggregation.
