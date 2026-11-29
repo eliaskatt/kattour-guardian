@@ -1,3 +1,11 @@
+## Shipped in v1.4.0
+
+- [x] Optional localhost Chromium checks for substantial interactive control overlaps and clipped text.
+- [x] Bounded private numeric reports and before/after design regression integration.
+- [x] Evidence-led composition critique for real screenshots in Claude.
+- [ ] Independent human-rated visual quality benchmarks on real products.
+- [ ] Native mobile app visual checks and external Claude Code installation trials.
+
 ## Shipped in v1.3.0
 
 - [x] Optional rendered CSS contrast and typography legibility heuristics for localhost web UIs.

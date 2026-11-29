@@ -29,5 +29,16 @@ class QualityRegressionTests(unittest.TestCase):
         result = design_audit.finding_delta(before, after)
         self.assertNotIn('PRIVATE_VALUE', str(result))
 
+    def test_layout_regression_and_privacy(self):
+        def layout_report(count):
+            return {'findings':[{'viewport':'mobile','rule':'overlapping_action_targets',
+                                 'count':count,'detail':'SECRET_VALUE'}],
+                    'viewports':{'mobile':{'http_status':200},'desktop':{'http_status':200}}}
+        result=design_audit.finding_delta(layout_report(0), layout_report(2))
+        self.assertEqual(result['new_or_worse'][0]['rule'],'overlapping_action_targets')
+        self.assertNotIn('SECRET_VALUE',str(result))
+        fixed=design_audit.finding_delta(layout_report(2), layout_report(0))
+        self.assertEqual(fixed['improved'][0]['rule'],'overlapping_action_targets')
+
 if __name__ == '__main__':
     unittest.main()
