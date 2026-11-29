@@ -7,11 +7,14 @@ on:
       - 'skills/kattour-guardian/scripts/design_audit.py'
       - 'skills/kattour-guardian/scripts/visual_compare.py'
       - 'skills/kattour-guardian/scripts/design_quality.py'
+      - 'skills/kattour-guardian/scripts/layout_intelligence.py'
       - 'skills/kattour-guardian/scripts/browser_audit.py'
       - 'skills/kattour-guardian/references/visual-validation.md'
+      - 'skills/kattour-guardian/references/composition-review.md'
       - 'tests/test_design_audit.py'
       - 'tests/test_design_quality.py'
       - 'tests/test_design_quality_regression.py'
+      - 'tests/test_layout_intelligence.py'
       - '.github/workflows/design-audit.yml'
   pull_request:
     paths:
@@ -19,10 +22,12 @@ on:
       - 'skills/kattour-guardian/scripts/design_audit.py'
       - 'skills/kattour-guardian/scripts/visual_compare.py'
       - 'skills/kattour-guardian/scripts/design_quality.py'
+      - 'skills/kattour-guardian/scripts/layout_intelligence.py'
       - 'skills/kattour-guardian/scripts/browser_audit.py'
       - 'tests/test_design_audit.py'
       - 'tests/test_design_quality.py'
       - 'tests/test_design_quality_regression.py'
+      - 'tests/test_layout_intelligence.py'
       - '.github/workflows/design-audit.yml'
   workflow_dispatch:
 permissions:
@@ -48,5 +53,6 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_design_audit.py' -v
           python -m unittest discover -s tests -p 'test_design_quality*.py' -v
+          python -m unittest discover -s tests -p 'test_layout_intelligence.py' -v
       - name: Validate Agent Skill metadata
         run: python scripts/validate.py

@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.0] — 2026-11-29
+
+- Added bounded layout geometry checks for significant interactive control overlaps and potentially clipped visible text.
+- Added numeric-only samples for control and font-family diversity, with strict privacy and output limits.
+- Integrated known rule IDs into before/after Design Audit findings and Claude repair briefs.
+- Added evidence-led visual composition critique for Claude and real Chromium test coverage.
+- Kept a Markdown-only Claude.ai ZIP with no executable browser code; no invented aesthetic scores.
+
+
 ## [1.3.0] — 2026-11-28
 
 - Added bounded rendered CSS design-quality signals: approximate contrast, tiny text and heading/landmark hints.

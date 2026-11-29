@@ -1,6 +1,6 @@
 # Install Kattour Guardian in Claude (design-first skill)
 
-Kattour Guardian v1.3.0 is a **design-first Agent Skill** for creating, redesigning and reviewing website, web-app and mobile-app interfaces. It covers visual direction, user journeys, responsive components, design systems, accessible interaction and implementation handoff. Security, performance and token efficiency support those design tasks.
+Kattour Guardian v1.4.0 is a **design-first Agent Skill** for creating, redesigning and reviewing website, web-app and mobile-app interfaces. It covers visual direction, user journeys, responsive components, design systems, accessible interaction and implementation handoff. Security, performance and token efficiency support those design tasks.
 
 The Claude.ai upload ZIP is deliberately **Markdown-only**; it does not contain executable scripts, credentials, API keys or a remote connection. It can guide Claude but cannot grant Claude access to source code or external applications on its own.
 
@@ -71,3 +71,8 @@ The full Claude Code skill-directory installation now includes `scripts/design_a
 ## New CSS design-quality workflow in v1.3.0
 
 The Claude Skill ZIP includes [design-quality guidance](skills/kattour-guardian/references/design-quality.md). Claude Code with explicit local browser access may run `browser_audit.py` or `design_audit.py` to identify potential low contrast, tiny text and heading/landmark issues, then verify fixes. Claude.ai's upload-only ZIP cannot execute these tools by itself. Neither mode guarantees WCAG conformance or a subjective design score.
+
+
+### Composition and layout checks (v1.4)
+
+The Claude.ai upload ZIP includes a design-composition critique reference. A supplied screenshot lets Claude evaluate visible hierarchy, alignment, typography, whitespace, image quality and interaction priorities, separating observations from preferences. Claude Code with permitted local browser access may run `browser_audit.py` and `design_audit.py` for bounded overlap and text-clipping warnings. The ZIP alone cannot execute browsers or access repositories.

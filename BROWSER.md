@@ -1,8 +1,8 @@
-# Kattour Guardian browser and token checks (v0.4.0)
+# Kattour Guardian browser and token checks (v1.4.0)
 
 Kattour Guardian can optionally test **a running authorized localhost web app** at mobile (390×844) and desktop (1440×900) viewports with Playwright.
 
-The checker reports rendered-DOM and layout hints such as horizontal overflow, missing title/language/viewport/H1, visible unlabeled inputs/buttons/links, missing image alt text, broken images, and small mobile pointer targets. **It does not judge visual design quality, calculate WCAG compliance, or replace screen-reader and manual UX checks.**
+The checker reports rendered-DOM and layout hints such as horizontal overflow, missing title/language/viewport/H1, visible unlabeled inputs/buttons/links, missing image alt text, broken images, and small mobile pointer targets, potentially overlapping action targets and text clipped inside constrained containers. The geometry probe returns only bounded numeric summaries and known rule IDs. **It does not judge visual design quality, calculate WCAG compliance, or replace screen-reader and manual UX checks.**
 
 ## Install browser dependencies (optional)
 

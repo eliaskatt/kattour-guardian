@@ -1,5 +1,7 @@
 # Kattour Guardian — Design-first UI/UX Skill
 
+**New in v1.4.0:** privacy-conscious composition review plus optional localhost geometry checks for overlapping controls and potentially clipped text, with bounded numeric evidence and before/after regression reports. [Composition guide](skills/kattour-guardian/references/composition-review.md) · [Design audit CLI](DESIGN_AUDIT.md). No claimed visual beauty score or full WCAG certification.
+
 **New in v1.3.0:** the optional local browser and Design Audit tools now identify potential low CSS text contrast, tiny text, and heading/landmark hierarchy issues across mobile and desktop, and include them in before/after regression reports. [Design quality guide](skills/kattour-guardian/references/design-quality.md) · [Design Audit](DESIGN_AUDIT.md). CSS contrast signals are intentionally limited—not an aesthetic score or WCAG certification.
 
 **New in v1.2.0: Real Design Audit.** Compare an authorized before/after UI at mobile and desktop sizes using local Playwright screenshots, deterministic browser findings and optional red-highlight image differences. The tool separates intentional visual changes from newly introduced UX regressions and writes a concise corrective prompt for Claude Code. See [Design Audit](DESIGN_AUDIT.md) and [Visual verification workflow](skills/kattour-guardian/references/visual-validation.md). **No automatic code edits, visual quality scores or cloud screenshot uploads.**

@@ -1,5 +1,10 @@
 # Kattour Guardian Design Audit (v1.2.0)
 
+## New in v1.4 — composition and layout review
+
+The optional localhost Playwright audit also flags substantial overlap between actionable controls and potentially clipped text. It samples up to 120 controls and 180 text elements per viewport and reports known rule IDs and numeric counters only, never raw page text, CSS values, selectors, URLs or screenshots. Before/after comparison separates new issues, persistent issues and improvements. Overlay overlap and truncation can be intentional: verify the rendered screen before correcting it. For aesthetic critique see [Composition Review](skills/kattour-guardian/references/composition-review.md).
+
+
 ## New in v1.3.0 — CSS design-quality checks
 
 The optional localhost Playwright auditor samples up to 300 visible text-bearing nodes per viewport to flag potential insufficient text contrast, text smaller than 12 CSS pixels, missing main landmarks, and multiple H1 headings. Its conservative model skips gradients, overlays, image layers and transparent backgrounds instead of inventing a score. Reports include recognized rule IDs, counts, sampling coverage and targeted repair suggestions, but never page text or computed colors. Signals feed the existing before/after regression classification. See [Design Quality Guide](skills/kattour-guardian/references/design-quality.md).
